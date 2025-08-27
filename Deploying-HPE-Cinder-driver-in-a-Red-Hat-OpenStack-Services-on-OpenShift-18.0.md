@@ -207,7 +207,74 @@ sh-5.1$ openstack volume service list
 +------------------+---------------------------------------------+------+---------+-------+----------------------------+
 
 ```
+Check if a volume type 'alletra-iscsi' is created:
 
+``` 
+
+sh-5.1$ openstack volume type show alletra-iscsi
++--------------------+--------------------------------------+
+| Field              | Value                                |
++--------------------+--------------------------------------+
+| access_project_ids | None                                 |
+| description        | None                                 |
+| id                 | 659351fd-87dc-4abd-94e3-37f50ab2667e |
+| is_public          | True                                 |
+| name               | alletra-iscsi                        |
+| properties         | volume_backend_name='alletra-iscsi'  |
+| qos_specs_id       | None                                 |
++--------------------+--------------------------------------+
+
+sh-5.1$ openstack volume type list
++--------------------------------------+---------------+-----------+
+| ID                                   | Name          | Is Public |
++--------------------------------------+---------------+-----------+
+| 659351fd-87dc-4abd-94e3-37f50ab2667e | alletra-iscsi | True      |
+
+```
+
+Create a volume using the volume type created above without error to ensure the availability of the backend:
+
+```
+
+sh-5.1$ openstack volume create --type alletra-iscsi --size 5 alletra-vol1
++---------------------+--------------------------------------+
+| Field               | Value                                |
++---------------------+--------------------------------------+
+| attachments         | []                                   |
+| availability_zone   | nova                                 |
+| bootable            | false                                |
+| consistencygroup_id | None                                 |
+| created_at          | 2025-04-25T19:44:34.787543           |
+| description         | None                                 |
+| encrypted           | False                                |
+| id                  | cfb5e913-d5e8-48bf-a0cd-0ad41862f390 |
+| migration_status    | None                                 |
+| multiattach         | False                                |
+| name                | alletra-vol1                         |
+| properties          |                                      |
+| replication_status  | None                                 |
+| size                | 5                                    |
+| snapshot_id         | None                                 |
+| source_volid        | None                                 |
+| status              | creating                             |
+| type                | alletra-iscsi                        |
+| updated_at          | None                                 |
+| user_id             | d9e4b7975686491d83806046c1725949     |
++---------------------+--------------------------------------+
+
+```
+
+Confirm the volume was created successfully:
+
+```
+sh-5.1$ openstack volume list
++--------------------------------------+--------------+-----------+------+-------------+
+| ID                                   | Name         | Status    | Size | Attached to |
++--------------------------------------+--------------+-----------+------+-------------+
+| cfb5e913-d5e8-48bf-a0cd-0ad41862f390 | alletra-vol1 | available |    5 |             ||
++--------------------------------------+--------------+-----------+------+-------------+
+
+```
 
 
 
